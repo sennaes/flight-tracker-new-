@@ -15,4 +15,11 @@ app.get("/api/health", (req, res) => {  //health bc its used to check backend st
   });
 });
 
+app.get("/api/flights/:flightNumber", (req, res) => { //:flightNumber is the actual flight num, front end sends req thru here
+  const flightNumber = req.params.flightNumber; // extract flightnumber from url (coming from frontend since its separated)
+
+  res.json({
+    message: `Received flight number: ${flightNumber}`
+  });
+})
 export default app;

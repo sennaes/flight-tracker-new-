@@ -5,6 +5,18 @@ import { useEffect, useState } from "react";
 //dont forget about RERENDERING 
 function App() {
   const [message, setMessage] = useState("");  //message = value thats been currently changed into, setMessage = func that updates message, useState = set initial value + key for remembering current value for change
+  const [flightNumber, setFlightNumber] = useState("");
+  const [searchResult, setSearchResult] = useState("");
+
+  async function handleSearch() {
+    const res = await fetch(
+      `http://localhost:3000/api/flights/${flightNumber}`
+    );
+
+    const data = await res.json();
+
+    setSearchResult(data.message);
+  }
 
 
   useEffect(() => {
@@ -19,8 +31,20 @@ function App() {
 
   return (
     <main>
-      <h1>Flight Tracker</h1>
+      <h1>Flight Tracker</h1> 
       <p>{message}</p>
+
+      <input
+        type="text"
+        placeholder="Enter flight number"
+        value={flightNumber} // Set equal to each other: flightnumber will change because of onchnage so we set that to be value
+        onChange={(e) => setFlightNumber(e.target.value)}   //keep track of what user types and put the latest thing in flightNumber
+      /> 
+
+      <button onClick = {handleSearch}> 
+        Search
+      </button> 
+      <p>{searchResult}</p>
     </main>
   );
 }
