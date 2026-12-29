@@ -1,4 +1,6 @@
 import { Request, Response } from "express";
+import { searchFlights as searchFlightsService } from "../services/flights.service";
+// make it searchFlightsService because controller file already have function named searchFlights
 
 export function searchFlights(req: Request, res: Response) {
   const flightNumber = String(req.query.flightNumber ?? "").trim();
@@ -9,7 +11,7 @@ export function searchFlights(req: Request, res: Response) {
     });
   }
 
-  return res.json({
-    message: `Received flight number: ${flightNumber}`
-  });
+  const result = searchFlightsService(flightNumber);
+
+  return res.json(result);
 }
